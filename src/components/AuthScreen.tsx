@@ -40,7 +40,13 @@ export default function AuthScreen() {
     if (!result.success) {
       setSignupError(result.error ?? "Signup failed.");
     } else {
-      addNotification(`Welcome to DoBu! Your account has been created.`);
+      addNotification(`Welcome to DoBu! Your account has been created. Please login.`);
+      // Switch to login tab after successful signup
+      setTab("login");
+      // Clear signup form
+      setSignupName("");
+      setSignupEmail("");
+      setSignupPassword("");
     }
   };
 

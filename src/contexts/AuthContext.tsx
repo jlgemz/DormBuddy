@@ -56,7 +56,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         color: COLORS[registeredUsers.length % COLORS.length],
       };
       setRegisteredUsers((prev) => [...prev, newUser]);
-      setCurrentUser(newUser);
+      // Do NOT auto login after signup - user must confirm login manually
       return { success: true };
     },
     [registeredUsers]
