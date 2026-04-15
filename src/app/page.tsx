@@ -11,8 +11,9 @@ import DashboardScreen from "@/components/DashboardScreen";
 import SplitterScreen from "@/components/SplitterScreen";
 import BudgetsScreen from "@/components/BudgetsScreen";
 import HistoryScreen from "@/components/HistoryScreen";
+import ProfileScreen from "@/components/ProfileScreen";
 
-type Tab = "dashboard" | "splitter" | "budgets" | "history";
+type Tab = "dashboard" | "splitter" | "budgets" | "history" | "profile";
 
 function AppShell() {
   const { currentUser, logout } = useAuth();
@@ -30,6 +31,7 @@ function AppShell() {
         {activeTab === "splitter" && <SplitterScreen />}
         {activeTab === "budgets" && <BudgetsScreen />}
         {activeTab === "history" && <HistoryScreen />}
+        {activeTab === "profile" && <ProfileScreen />}
       </div>
       <BottomNav active={activeTab} onChange={setActiveTab} />
     </div>
