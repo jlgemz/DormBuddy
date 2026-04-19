@@ -7,9 +7,10 @@ import NotificationPanel from "./NotificationPanel";
 
 type Props = {
   onLogout: () => void;
+  onGoToProfile: () => void;
 };
 
-export default function Header({ onLogout }: Props) {
+export default function Header({ onLogout, onGoToProfile }: Props) {
   const { currentUser } = useAuth();
   const { unreadCount } = useNotifications();
   const [showNotif, setShowNotif] = useState(false);
@@ -18,9 +19,9 @@ export default function Header({ onLogout }: Props) {
     <div className="relative">
       <div className="flex items-center justify-between px-4 py-3 border-b border-[#1a1a1a]">
         <button
-          onClick={onLogout}
+          onClick={onGoToProfile}
           className="flex items-center gap-2"
-          title="Logout"
+          title="Go to Profile"
         >
           <div
             className="w-9 h-9 rounded-full flex items-center justify-center text-black text-xs font-bold"

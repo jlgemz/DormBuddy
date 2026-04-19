@@ -25,7 +25,7 @@ function AppShell() {
 
   return (
     <div className="flex flex-col h-screen bg-[#0a0a0a] max-w-md mx-auto relative overflow-hidden">
-      <Header onLogout={logout} />
+      <Header onLogout={logout} onGoToProfile={() => setActiveTab("profile")} />
       <div className="flex-1 overflow-hidden relative flex flex-col">
         {activeTab === "dashboard" && <DashboardScreen />}
         {activeTab === "splitter" && <SplitterScreen />}
