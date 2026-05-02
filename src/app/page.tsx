@@ -12,6 +12,7 @@ import SplitterScreen from "@/components/SplitterScreen";
 import BudgetsScreen from "@/components/BudgetsScreen";
 import HistoryScreen from "@/components/HistoryScreen";
 import ProfileScreen from "@/components/ProfileScreen";
+import AdminDashboard from "@/components/AdminDashboard";
 
 type Tab = "dashboard" | "splitter" | "budgets" | "history" | "profile";
 
@@ -23,6 +24,16 @@ function AppShell() {
     return <AuthScreen />;
   }
 
+  // Admin dashboard - full screen
+  if (currentUser.id === "admin") {
+    return (
+      <div className="h-screen bg-[#0a0a0a] overflow-hidden">
+        <AdminDashboard />
+      </div>
+    );
+  }
+
+  // Regular user interface
   return (
     <div className="flex flex-col h-screen bg-[#0a0a0a] max-w-md mx-auto relative overflow-hidden">
       <Header onLogout={logout} onGoToProfile={() => setActiveTab("profile")} />

@@ -19,6 +19,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const login = useCallback(
     (email: string, password: string): { success: boolean; error?: string } => {
+      // Check for admin login first
+      if (email.toLowerCase() === "admin@dobu.app" && password === "admin123") {
+        const adminUser: User = {
+          id: "admin",
+          name: "Admin",
+          email: "admin@dobu.app",
+          password: "admin123",
+          initials: "AD",
+          color: "#22c55e",
+        };
+        setCurrentUser(adminUser);
+        return { success: true };
+      }
+
       const user = registeredUsers.find(
         (u) => u.email.toLowerCase() === email.toLowerCase() && u.password === password
       );
