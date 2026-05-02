@@ -8,18 +8,18 @@ function BarChart({ data }: { data: { label: string; value: number }[] }) {
   const maxValue = Math.max(...data.map(d => d.value));
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
       {data.map((item, index) => (
-        <div key={index} className="flex items-center gap-4">
-          <div className="w-32 text-sm text-gray-400">{item.label}</div>
+        <div key={index} className="flex items-center gap-3">
+          <div className="w-28 sm:w-32 text-xs sm:text-sm text-gray-400 truncate">{item.label}</div>
           <div className="flex-1">
-            <div className="bg-[#1a1a1a] rounded-full h-8 relative overflow-hidden">
+            <div className="bg-[#1a1a1a] rounded-full h-6 sm:h-8 relative overflow-hidden">
               <div
                 className="bg-[#22c55e] h-full rounded-full transition-all duration-500"
                 style={{ width: `${(item.value / maxValue) * 100}%` }}
               />
               <div className="absolute inset-0 flex items-center justify-center">
-                <span className="text-white font-bold text-sm">{item.value}</span>
+                <span className="text-white font-bold text-xs sm:text-sm">{item.value}</span>
               </div>
             </div>
           </div>
@@ -71,102 +71,83 @@ export default function AdminDashboard() {
   ];
 
   return (
-    <div className="flex-1 overflow-y-auto px-4 py-4 space-y-6 pb-6">
+    <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4 pb-6">
       {/* Header */}
       <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-black text-white">DOBU Dashboard</h1>
+        <h1 className="text-2xl font-black text-white">DOBU Dashboard</h1>
         <button
           onClick={logout}
-          className="text-gray-400 hover:text-white px-4 py-2 rounded-lg border border-[#2a2a2a] hover:border-[#3a3a3a] transition-colors"
+          className="text-gray-400 hover:text-white px-3 py-1.5 rounded-lg border border-[#2a2a2a] hover:border-[#3a3a3a] transition-colors text-sm"
         >
           Logout
         </button>
       </div>
 
       {/* Stats Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {stats.map((stat, index) => (
-          <div key={index} className="bg-[#111111] rounded-2xl p-6 border border-[#1e1e1e]">
-            <div className="flex items-start justify-between mb-4">
-              <div>
-                <h3 className="text-white font-bold text-lg mb-2">{stat.title}</h3>
+          <div key={index} className="bg-[#111111] rounded-2xl p-4 border border-[#1e1e1e]">
+            <div className="flex items-start justify-between mb-3">
+              <div className="flex-1 min-w-0">
+                <h3 className="text-white font-bold text-base mb-1">{stat.title}</h3>
                 <div className="flex items-baseline gap-2 mb-1">
-                  <span className="text-4xl font-black text-white">{stat.value}</span>
-                  <span className="text-[#22c55e] font-bold">{stat.change}</span>
+                  <span className="text-3xl font-black text-white">{stat.value}</span>
+                  <span className="text-[#22c55e] font-bold text-sm">{stat.change}</span>
                 </div>
-                <p className="text-gray-500 text-sm">{stat.changeText}</p>
+                <p className="text-gray-500 text-xs">{stat.changeText}</p>
               </div>
-              <div className="text-[#22c55e]">{stat.icon}</div>
+              <div className="text-[#22c55e] ml-3 flex-shrink-0">{stat.icon}</div>
             </div>
           </div>
         ))}
       </div>
 
       {/* User Management */}
-      <div className="bg-[#111111] rounded-2xl p-6 border border-[#1e1e1e]">
+      <div className="bg-[#111111] rounded-2xl p-4 border border-[#1e1e1e]">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-white font-bold text-xl">User Management</h2>
-          <button className="text-[#22c55e] text-sm font-semibold tracking-wider hover:text-[#16a34a]">
+          <h2 className="text-white font-bold text-lg">User Management</h2>
+          <button className="text-[#22c55e] text-xs font-semibold tracking-wider hover:text-[#16a34a]">
             EXPORT LOGS
           </button>
         </div>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left">
-            <thead>
-              <tr className="border-b border-[#2a2a2a]">
-                <th className="text-gray-400 text-sm font-semibold uppercase tracking-wider pb-3">
-                  User Identity
-                </th>
-                <th className="text-gray-400 text-sm font-semibold uppercase tracking-wider pb-3">
-                  Name
-                </th>
-                <th className="text-gray-400 text-sm font-semibold uppercase tracking-wider pb-3">
-                  Registration
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#2a2a2a]">
-              {users.map((user, index) => (
-                <tr key={index}>
-                  <td className="py-4">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-full bg-[#22c55e]/20 flex items-center justify-center">
-                        <svg className="w-4 h-4 text-[#22c55e]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                      </div>
-                      <span className="text-white text-sm">{user.email}</span>
-                    </div>
-                  </td>
-                  <td className="py-4">
-                    <span className="text-white">{user.name}</span>
-                  </td>
-                  <td className="py-4">
-                    <span className="text-gray-400 text-sm">{user.date}</span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="space-y-3">
+          {users.map((user, index) => (
+            <div key={index} className="flex items-center justify-between p-3 bg-[#0a0a0a] rounded-xl">
+              <div className="flex items-center gap-3 flex-1 min-w-0">
+                <div className="w-8 h-8 rounded-full bg-[#22c55e]/20 flex items-center justify-center flex-shrink-0">
+                  <svg className="w-4 h-4 text-[#22c55e]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="text-white font-medium truncate">{user.name}</p>
+                  <p className="text-gray-400 text-xs truncate">{user.email}</p>
+                </div>
+              </div>
+              <div className="text-right flex-shrink-0 ml-3">
+                <p className="text-gray-400 text-xs">{user.date}</p>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
 
       {/* Registration Trends */}
-      <div className="bg-[#111111] rounded-2xl p-6 border border-[#1e1e1e]">
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-white font-bold text-xl">Registration Trends</h2>
+      <div className="bg-[#111111] rounded-2xl p-4 border border-[#1e1e1e]">
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-white font-bold text-lg">Registration Trends</h2>
           <div className="flex items-center gap-2">
-            <div className="w-3 h-3 rounded-full bg-[#22c55e]" />
-            <span className="text-gray-400 text-sm">Last 30 Days Growth</span>
+            <div className="w-2 h-2 rounded-full bg-[#22c55e]" />
+            <span className="text-gray-400 text-xs">Last 30 Days Growth</span>
           </div>
         </div>
         <BarChart data={chartData} />
       </div>
 
       {/* Footer */}
-      <div className="text-center text-gray-600 text-sm mt-8">
-        <p>DOBU Admin Dashboard • Smart House Boarding System</p>
-        <p className="mt-1">© 2026 All Rights Reserved</p>
+      <div className="text-center text-gray-600 text-xs mt-6">
+        <p className="mb-1">DOBU Admin Dashboard • Smart House Boarding System</p>
+        <p>© 2026 All Rights Reserved</p>
       </div>
     </div>
   );

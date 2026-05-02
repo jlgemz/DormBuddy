@@ -24,10 +24,10 @@ function AppShell() {
     return <AuthScreen />;
   }
 
-  // Admin dashboard - full screen
+  // Admin dashboard - responsive layout
   if (currentUser.id === "admin") {
     return (
-      <div className="h-screen bg-[#0a0a0a] overflow-hidden">
+      <div className="flex flex-col h-screen bg-[#0a0a0a] max-w-md mx-auto relative overflow-hidden">
         <AdminDashboard />
       </div>
     );
